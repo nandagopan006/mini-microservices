@@ -12,9 +12,13 @@ python3 -m venv myenv
 source myenv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+cp .env.example .env
 python manage.py check
+python manage.py check --database default
 python manage.py runserver 127.0.0.1:8004
 ```
+
+Configure `.env` with the local PostgreSQL credentials for `payment_db` and `payment_user`. Never commit `.env`.
 
 ## Initial structure
 

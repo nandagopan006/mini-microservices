@@ -38,3 +38,7 @@ python manage.py runserver 127.0.0.1:8002
 ## Project Status
 
 Under development.
+
+## PostgreSQL
+
+Each service owns an isolated PostgreSQL database and uses a dedicated login role. Database names, role names, environment setup, secure password handling, and safe local verification are documented in [`docs/postgresql-development.md`](docs/postgresql-development.md).
