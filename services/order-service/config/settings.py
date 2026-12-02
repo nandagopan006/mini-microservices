@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,14 +21,24 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
 
+def require_env(name: str) -> str:
+    value = os.getenv(name)
+    if value is None or value == '':
+        raise ImproperlyConfigured(
+            f"Missing required environment variable: {name}. "
+            f"Copy .env.example to .env and set service-specific values."
+        )
+    return value
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-)d_viqk2a1o!1qr=8$&_f8e7l6s9))=^=n)=&lobkd2e=2kezz'
+SECRET_KEY = require_env('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = require_env('DJANGO_DEBUG').lower() in {'1', 'true', 'yes', 'on'}
 
 ALLOWED_HOSTS = []
 
@@ -81,12 +92,12 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('DB_NAME', 'order_db'),
-        'USER': os.getenv('DB_USER', 'order_user'),
-        'PASSWORD': os.getenv('DB_PASSWORD', ''),
-        'HOST': os.getenv('DB_HOST', '127.0.0.1'),
-        'PORT': os.getenv('DB_PORT', '5432'),
+        'ENGINE': require_env('DB_ENGINE'),
+        'NAME': require_env('DB_NAME'),
+        'USER': require_env('DB_USER'),
+        'PASSWORD': require_env('DB_PASSWORD'),
+        'HOST': require_env('DB_HOST'),
+        'PORT': require_env('DB_PORT'),
     }
 }
 
