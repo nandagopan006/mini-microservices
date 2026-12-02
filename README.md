@@ -5,10 +5,12 @@ A practical ecommerce system built using a microservices architecture.
 
 ## Services
 
-- Catalog Service
-- Order Service
-- Inventory Service
-- Payment Service
+| Service | Local port | Status |
+| --- | ---: | --- |
+| Catalog Service | 8001 | Bootstrapped |
+| Order Service | 8002 | Bootstrapped |
+| Inventory Service | 8003 | Bootstrapped |
+| Payment Service | 8004 | Bootstrapped |
 
 ## Technology Stack
 
@@ -23,6 +25,15 @@ A practical ecommerce system built using a microservices architecture.
 
 Monorepo with independently structured microservices.
 Each service owns its business logic and database.
+
+Each Django service has its own `myenv` virtual environment and can be checked and started from its service directory. For example:
+
+```bash
+cd services/order-service
+source myenv/bin/activate
+python manage.py check
+python manage.py runserver 127.0.0.1:8002
+```
 
 ## Project Status
 

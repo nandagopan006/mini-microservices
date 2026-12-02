@@ -1,8 +1,8 @@
-cat > .gitignore <<'EOF'
 # Python
 __pycache__/
 *.py[cod]
 *.sqlite3
+**/myenv/
 .venv/
 venv/
 env/
@@ -38,4 +38,3 @@ media/
 .DS_Store
 Thumbs.db
 *.swp
-EOF
